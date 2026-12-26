@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// Games 엔티티: 게임 컬렉션의 한 항목.
+model Game {
+  id            String   @id @default(cuid())
+  title         String   @unique
+  genre         String
+  vibe          String
+  price         String
+  platform      String
+  year          Int
+  tier          String
+  tags          String[]
+  url           String
+  note          String
+  koreanSupport String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("Games")
+}
